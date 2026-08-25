@@ -6,12 +6,11 @@ import {
   GatewayIntentBits,
   Partials,
 } from "discord.js"
-import { SYSTEM_PROMPT, fallbackReply } from "./hagrid.js"
+import { fallbackReply } from "./hagrid.js"
+import { chat } from "./llm.js"
 
 const token = process.env.DISCORD_TOKEN
 const apiKey = process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY
-const baseUrl = (process.env.OPENAI_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/$/, "")
-const model = process.env.OPENAI_MODEL || "openrouter/free"
 
 if (!token) {
   console.error("Missing DISCORD_TOKEN in .env")
@@ -49,32 +48,8 @@ function userContent(message, client) {
   return message.content.replace(new RegExp(`<@!?${client.user.id}>`, "g"), "").trim()
 }
 
-async function chat(messages) {
-  if (!apiKey) return null
-
-  const res = await fetch(`${baseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-      "HTTP-Referer": "https://github.com/anantsinghal/hagrid-bot",
-      "X-Title": "Hagrid Bot",
-    },
-    body: JSON.stringify({
-      model,
-      temperature: 1.0,
-      max_tokens: 280,
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-    }),
-  })
-
-  if (!res.ok) {
-    const err = await res.text()
-    throw new Error(`LLM ${res.status}: ${err.slice(0, 200)}`)
-  }
-
-  const data = await res.json()
-  return data.choices?.[0]?.message?.content?.trim() || null
+async function chatWithEnv(messages) {
+  return chat(messages, process.env)
 }
 
 function splitDiscord(text) {
@@ -135,7 +110,7 @@ client.on(Events.MessageCreate, async (message) => {
 
     let reply
     try {
-      reply = await chat(histories.get(key))
+      reply = await chatWithEnv(histories.get(key))
     } catch (err) {
       console.error(err)
       reply = "Blimey. Magical wireless is actin' up. Give us a tick an' try again, eh?"

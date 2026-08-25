@@ -1,0 +1,7 @@
+name = "hagrid-bot"
+main = "src/worker.js"
+compatibility_date = "2026-08-25"
+
+[vars]
+OPENAI_BASE_URL = "https://openrouter.ai/api/v1"
+OPENAI_MODEL = "openrouter/free"

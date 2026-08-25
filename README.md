@@ -38,11 +38,11 @@ He swears like a groundskeeper: **bloody**, **bleedin'**, **soddin'**, **bugger*
 
 **How to talk to him**
 
-- `@Hagrid yeh alright?` in a server
-- Reply to one of his messages
-- DM the bot
+On **Cloudflare** (hosted): `/hagrid say: yeh alright?`
 
-He keeps the last 16 messages per channel. Conversation, not a one-shot spell.
+On a **Node process** (laptop / Railway): `@Hagrid yeh alright?`, reply to him, or DM.
+
+Workers can't hold Discord's WebSocket. Slash command on CF. Mentions need a always-on Node box.
 
 </td>
 <td width="45%">
@@ -60,14 +60,14 @@ This is the Discord Developer Portal. Don't panic. It's just paperwork.
 1. Open [Discord Developer Portal](https://discord.com/developers/applications) → **New Application** → name it `Hagrid`
 2. **Bot** → Add Bot → **Reset Token** → copy it (that's `DISCORD_TOKEN`)
 3. Same page: turn on **Message Content Intent** (he can't read the common room without it)
-4. **General Information** → copy **Application ID** (`DISCORD_CLIENT_ID`)
+4. **General Information** → copy **Application ID** (`DISCORD_CLIENT_ID`) and **Public Key** (`DISCORD_PUBLIC_KEY`)
 
 ## 2. Invite him up ter the castle (~1 min)
 
 Swap `YOUR_CLIENT_ID` for the Application ID. Open it while logged into Discord. Pick the server.
 
 ```
-https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=274877975552&scope=bot
+https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=274877975552&scope=bot%20applications.commands
 ```
 
 Permissions: View Channels, Send Messages, Read Message History, Embed Links.
@@ -85,6 +85,7 @@ Stick these in `.env`:
 ```
 DISCORD_TOKEN=...
 DISCORD_CLIENT_ID=...
+DISCORD_PUBLIC_KEY=...
 OPENROUTER_API_KEY=sk-or-v1-...
 ```
 
@@ -119,9 +120,37 @@ Live list: [openrouter.ai/models?max_price=0](https://openrouter.ai/models?max_p
 
 No key = a handful of canned lines from the hut. Fine for a sniff. Not a conversation.
 
-## 4. Keep him up when the laptop dies (~8 min)
+## 4. Host on Cloudflare Workers (~6 min)
 
-Close the lid, he vanishes. Host him.
+No always-on box. Discord hits the Worker. Talk with `/hagrid say: ...`
+
+1. Copy **Public Key** from Discord Developer Portal → General Information
+2. Deploy:
+
+```bash
+pnpm install
+pnpm wrangler login
+pnpm wrangler secret put DISCORD_PUBLIC_KEY
+pnpm wrangler secret put OPENROUTER_API_KEY
+pnpm deploy
+```
+
+3. Copy the `*.workers.dev` URL. Discord Developer Portal → General Information → **Interactions Endpoint URL** → paste that URL. Save. Discord sends a PING; Worker must return PONG (it does).
+4. Register the slash command (needs `.env` with bot token):
+
+```bash
+pnpm register
+```
+
+5. In the server: `/hagrid say: wipe yer feet`
+
+He will look **offline** in the member list. That's normal. HTTP bots don't sit on the Gateway. Command still works.
+
+Mentions (`@Hagrid`) still need `pnpm start` or Railway. Worker does not hear those.
+
+## Keep him on Railway instead
+
+Close the lid, Node bot vanishes. Railway if yeh want `@mention` chat.
 
 1. This repo: [GithubAnant/hagrid-bot](https://github.com/GithubAnant/hagrid-bot)
 2. [railway.app](https://railway.app) → New Project → Deploy from GitHub → this repo
