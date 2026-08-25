@@ -1,34 +1,86 @@
-# Hagrid bot
+<p align="center">
+  <img src="assets/hagrid-hero.jpg" alt="Hagrid outside his hut with Fang and a pink umbrella" width="920" />
+</p>
 
-Text chat boy that talks like Rubeus Hagrid from Harry Potter.
+<h1 align="center">Yeh're talkin' ter Hagrid</h1>
 
-Ping him in a server, reply to him, or DM him. He answers in dialect. No voice, no images.
+<p align="center">
+  <strong>Discord text boy.</strong> Keeper of Keys. Grounds of Hogwarts.<br/>
+  Ping him. He answers like the books — bleedin', soddin', mead on the breath.
+</p>
 
-## 1. Discord app (~4 min)
+<p align="center">
+  <img src="https://img.shields.io/badge/house-Hagrid's%20Hut-6b3a2a?style=for-the-badge&labelColor=1a120c" alt="Hagrid's Hut" />
+  <img src="https://img.shields.io/badge/creature-half--giant-2f4a2c?style=for-the-badge&labelColor=1a120c" alt="half-giant" />
+  <img src="https://img.shields.io/badge/drink-mead-c9a227?style=for-the-badge&labelColor=1a120c" alt="mead" />
+  <img src="https://img.shields.io/github/stars/GithubAnant/hagrid-bot?style=for-the-badge&labelColor=1a120c&color=8b1e1e" alt="stars" />
+</p>
 
-1. Open [Discord Developer Portal](https://discord.com/developers/applications) → New Application → name it `Hagrid`
-2. Bot → Add Bot → Reset Token → copy token
-3. Bot → enable **Message Content Intent**
-4. General Information → copy **Application ID**
+<p align="center">
+  <img src="assets/hagrid-portrait.jpg" alt="Cartoon Hagrid portrait" width="280" />
+</p>
 
-## 2. Invite to your server (~1 min)
+> "Eh? Speak up, yeh daft git. I haven' got all bloody day. Fang's waitin' on his supper."
 
-Replace `YOUR_CLIENT_ID` with the Application ID:
+Not a voice bot. Not a wizard. Just text, a pink umbrella, and rock cakes that could break a tooth.
+
+---
+
+## What he is
+
+<table>
+<tr>
+<td width="55%">
+
+Book Hagrid. West Country. Slightly crude. Protective like a rough uncle — not a creep.
+
+He swears like a groundskeeper: **bloody**, **bleedin'**, **soddin'**, **bugger**. Talks about Fang fartin' by the fire, mead that hits like a bludger, and Dumbledore (then claps a huge hand over his mouth — *I shouldn'a said that*).
+
+**How to talk to him**
+
+- `@Hagrid yeh alright?` in a server
+- Reply to one of his messages
+- DM the bot
+
+He keeps the last 16 messages per channel. Conversation, not a one-shot spell.
+
+</td>
+<td width="45%">
+<img src="assets/hagrid-hut.jpg" alt="Hagrid's hut, Fang by the fire, rock cakes and mead" />
+</td>
+</tr>
+</table>
+
+---
+
+## 1. Get yer keys (~4 min)
+
+This is the Discord Developer Portal. Don't panic. It's just paperwork.
+
+1. Open [Discord Developer Portal](https://discord.com/developers/applications) → **New Application** → name it `Hagrid`
+2. **Bot** → Add Bot → **Reset Token** → copy it (that's `DISCORD_TOKEN`)
+3. Same page: turn on **Message Content Intent** (he can't read the common room without it)
+4. **General Information** → copy **Application ID** (`DISCORD_CLIENT_ID`)
+
+## 2. Invite him up ter the castle (~1 min)
+
+Swap `YOUR_CLIENT_ID` for the Application ID. Open it while logged into Discord. Pick the server.
 
 ```
 https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=274877975552&scope=bot
 ```
 
-That permission set: View Channels, Send Messages, Read Message History, Embed Links.
+Permissions: View Channels, Send Messages, Read Message History, Embed Links.
 
-## 3. Run locally (~2 min)
+## 3. Light the kettle locally (~2 min)
 
 ```bash
+git clone https://github.com/GithubAnant/hagrid-bot.git
 cd hagrid-bot
 cp .env.example .env
 ```
 
-Put these in `.env`:
+Stick these in `.env`:
 
 ```
 DISCORD_TOKEN=...
@@ -43,21 +95,21 @@ pnpm install
 pnpm start
 ```
 
-Leave the terminal open. Bot shows **online** in the member list.
+Leave the terminal open. Hagrid shows **online**. In Discord: `@Hagrid hello`.
 
-In Discord: `@Hagrid hello` — he should answer.
+## Magical wireless (OpenRouter, free)
 
-## LLM — OpenRouter free (no OpenAI)
+No OpenAI. OpenRouter free models.
 
 1. Sign up at [openrouter.ai](https://openrouter.ai)
 2. Copy a key from [openrouter.ai/keys](https://openrouter.ai/keys) (`sk-or-v1-...`)
-3. Paste into `.env` as `OPENROUTER_API_KEY`
+3. Paste as `OPENROUTER_API_KEY`
 
-Default model is `openrouter/free` — $0, auto-picks a live free model.
+Default model is `openrouter/free` — $0, picks whatever free model is up.
 
-New accounts: ~50 free requests/day. $10 credits once → 1,000/day.
+New accounts: ~50 chats/day. $10 credits once → 1,000/day.
 
-Pick a specific free model instead:
+Want a specific free model:
 
 ```
 OPENAI_MODEL=google/gemma-4-31b-it:free
@@ -65,23 +117,15 @@ OPENAI_MODEL=google/gemma-4-31b-it:free
 
 Live list: [openrouter.ai/models?max_price=0](https://openrouter.ai/models?max_price=0)
 
-No key = canned Hagrid lines only.
+No key = a handful of canned lines from the hut. Fine for a sniff. Not a conversation.
 
-## How he talks
+## 4. Keep him up when the laptop dies (~8 min)
 
-- `@Hagrid yeh alright?` in a server
-- Reply to one of his messages
-- DM the bot (enable DMs from server members if needed)
+Close the lid, he vanishes. Host him.
 
-Book Hagrid: yeh / ter / bleedin' / soddin' / bugger / mead / "I shouldn'a said that". Rough uncle, not a creep.
-
-## 4. Deploy (Railway, ~8 min)
-
-Bot dies when you close the laptop. Host it.
-
-1. Push `hagrid-bot` to GitHub (this folder as the repo, or set Root Directory to `hagrid-bot`)
-2. Open [railway.app](https://railway.app) → New Project → Deploy from GitHub → pick the repo
-3. Variables → add:
+1. This repo: [GithubAnant/hagrid-bot](https://github.com/GithubAnant/hagrid-bot)
+2. [railway.app](https://railway.app) → New Project → Deploy from GitHub → this repo
+3. Variables:
 
 ```
 DISCORD_TOKEN=...
@@ -91,10 +135,11 @@ OPENAI_BASE_URL=https://openrouter.ai/api/v1
 OPENAI_MODEL=openrouter/free
 ```
 
-4. Settings → Start Command: `pnpm start`
-5. Deploy. Logs should say `Hagrid's in.`
+4. Start command: `pnpm start`
+5. Logs should say `Hagrid's in.`
 
-Discord: Hagrid goes **online** and stays online.
+Render: **Background Worker**, not Web Service. Web Service sleeps like Fang. Worker does not.
 
-Render alternative: New → **Background Worker** (not Web Service) → same env vars → start `pnpm start`. Web Service sleeps. Worker does not.
+---
 
+<p align="center"><i>I shouldn'a said that.</i></p>
